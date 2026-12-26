@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mr. LiveLocks</title>
+<meta name="claude:search" content="Website for Mr. LiveLocks, a sports betting model that posts its picks and records every result. Visitors see today's plays, a win and loss ledger with units, how the filter works, a small tool to try it, and the backtest. Black, white and green, with a large padlock and pulse line. Also: picks tracker, handicapper record page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--black:#000;--coal:#0d1210;--ink:#f6f8f6;--soft:#b4beb8;--green:#05a35f;--lift:#3ddc91;--deep:#04311f;--rule:#26302b;--red:#ff8b7b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,50px)}h3{font-size:25px}p{margin:0;max-width:66ch}a{color:inherit}
+.band{padding:clamp(48px,6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+:focus-visible{outline:3px solid var(--lift);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:600;text-decoration:none;border:2px solid var(--green);background:var(--green);color:#000;border-radius:4px}
+.btn.o{background:none;color:var(--ink);border-color:#56635c}.btn:hover{border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--rule);padding:0 max(5vw,18px)}
+nav .in{display:flex;align-items:center;gap:26px;min-height:62px}
+nav b{font:700 25px/1 "Barlow Condensed","Arial Narrow",Arial,sans-serif;margin-right:auto;white-space:nowrap}
+nav b a{text-decoration:none}
+nav .l{display:flex;gap:4px;overflow-x:auto}nav .l a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;color:var(--soft);font-weight:500}
+nav .l a:hover{color:var(--ink)}
+@media(max-width:620px){nav .in{gap:10px}nav .l a{padding:0 8px;font-size:16px}nav .x{display:none!important}}
+</style>
+<nav aria-label="Main"><div class="in"><b><a href="#top">Mr. LiveLocks</a></b><div class="l"><a href="#plays">Plays</a><a href="#record">Record</a><a class="x" href="#system">System</a><a class="x" href="#backtest">Backtest</a><a class="x" href="#questions">Questions</a></div></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 90% at 76% 55%,#04311f 0,#000 72%);padding:clamp(34px,5vw,64px) max(5vw,18px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px)}.hero p{margin:20px 0 28px;color:#d5ddd8;font-size:19px;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.lock{position:relative;width:min(100%,300px);margin:auto}
+.lock img{position:relative;z-index:1;display:block;width:100%;height:auto;mix-blend-mode:screen}
+.lock::before,.lock::after{content:"";position:absolute;top:60.6%;height:2.2%;width:100vw;background:linear-gradient(90deg,transparent,var(--green) 70%)}
+.lock::before{right:100%}.lock::after{left:100%;transform:scaleX(-1)}
+@media(max-width:700px){.hero .in{grid-template-columns:1fr;gap:26px}.lock{width:170px;order:-1}.lock::before,.lock::after{width:50vw}}
+@media(min-width:701px){.lock::before{width:90px}}
+</style>
+<header class="hero" id="top"><div class="in">
+<div><h1>Can a model beat the spread? Watch every play, win or lose.</h1>
+<p>An AI-backed system for NFL, NBA and college games. Each play is posted before the game starts, and every result stays on this page.</p>
+<div class="go"><a class="btn" href="#record">See the record</a><a class="btn o" href="https://x.com/MrLiveLocks">Follow on X</a><a class="btn o" href="https://www.facebook.com/profile.php?id=61598166776440">Facebook</a></div></div>
+<div class="lock"><img src="lock.webp" width="418" height="680" alt="Mr. LiveLocks padlock logo with a pulse line"></div>
+</div></header>
+
+<style>
+#plays{background:var(--green);color:#000}
+#plays .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 48px;align-items:start}
+#plays p{font-size:19px;font-weight:500}
+.card{background:#000;color:var(--ink);padding:20px 22px;border-radius:4px}.card+.card{margin-top:12px}
+.card .big{font-size:32px;margin:4px 0}.card small{font-size:15px;color:var(--soft)}
+@media(max-width:700px){#plays .in{grid-template-columns:1fr}}
+</style>
+<section class="band" id="plays"><div class="in"><div><h2 id="day">Next plays</h2></div><div id="today"><p>Loading today's plays.</p></div></div></section>
+
+<style>
+#record{background:#fff;color:#0b100d;color-scheme:light}
+.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:30px 0 34px}
+.tot>div{border-top:4px solid #0b100d;padding-top:14px}.tot h3{font-size:22px}
+.tot .big{font-size:clamp(50px,8vw,92px);font-variant-numeric:tabular-nums}.tot p{color:#46524c}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.f button{font:600 16px Barlow,Arial,sans-serif;min-height:44px;padding:0 18px;border:2px solid #0b100d;background:#fff;color:#0b100d;border-radius:4px;cursor:pointer}
+.f button[aria-pressed=true]{background:#0b100d;color:#fff}.f button:focus-visible{outline-color:#04754a}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{text-align:left;font-weight:600;color:#46524c;font-size:15px}
+th,td{padding:12px 10px 12px 0;border-bottom:1px solid #cfd6d2;vertical-align:top}td b{font-weight:600}
+.win{color:#04754a;font-weight:600}.loss{color:#b3261e;font-weight:600}
+.none{border:2px dashed #aab5af;border-radius:4px;padding:28px 22px}.none p{color:#46524c;margin-top:6px}
+#run{width:100%;height:210px;display:block;margin:0 0 26px}
+@media(max-width:640px){.tot{gap:0 20px}table{font-size:16px}thead{display:none}tr{display:grid;padding-block:10px;border-bottom:1px solid #cfd6d2}td{display:grid;grid-template-columns:8em minmax(0,1fr);border:0;padding:3px 0}td::before{content:attr(data-l);color:#46524c}}
+</style>
+<section class="band" id="record"><div class="in"><h2>The record starts at zero</h2>
+<p style="margin-top:12px">Day one is Saturday, Dec 26, 2026. Every play counts as 1 unit, so a hot streak can't be padded with bigger bets.</p>
+<div class="tot"><div><h3>Official: NFL</h3><div class="big" id="or">0–0–0</div><p id="ou">0.00 units, 0 plays graded</p></div><div><h3>Test: NBA and college</h3><div class="big" id="tr">0–0–0</div><p id="tu">0.00 units, 0 plays graded</p></div></div>
+<svg id="run" role="img" aria-label="Running units for official plays" hidden></svg>
+<div class="f" role="group" aria-label="Filter plays"><button id="f-all" data-f="all" aria-pressed="true">All plays</button><button id="f-official" data-f="official" aria-pressed="false">Official</button><button id="f-test" data-f="test" aria-pressed="false">Test</button></div>
+<div id="log"></div></div></section>
+
+<style>
+#system{background:var(--coal)}
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--green)}
+.steps li{padding:18px 22px 0 0}.steps p{color:var(--soft);margin-top:8px}
+.try{margin-top:52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 52px;border-top:1px solid var(--rule);padding-top:34px}
+.try p{color:var(--soft);margin-top:10px}.try label{display:block;font-weight:600;margin-top:18px}
+.try input{font:600 20px Barlow,Arial,sans-serif;width:100%;min-height:50px;margin-top:6px;padding:0 14px;background:#000;color:var(--ink);border:2px solid #56635c;border-radius:4px}
+.scale{position:relative;height:74px;margin:8px 0 48px;display:grid;grid-template-columns:20% 30% 50%}
+.scale span{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:15px;line-height:1.2;padding:4px;background:#2a332e}
+.scale span:nth-child(2){background:var(--green);color:#000}.scale span:nth-child(3){background:#3a2320;justify-content:flex-start;padding-left:14px}
+.scale i{position:absolute;top:-9px;bottom:-9px;width:5px;margin-left:-2.5px;background:#fff;transition:left .25s}
+.scale em{position:absolute;top:80px;font-style:normal;font-size:15px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+#say{font-size:clamp(28px,3.6vw,38px)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.try{grid-template-columns:1fr}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="system"><div class="in"><h2>Four checks before a play goes up</h2>
+<ol class="steps">
+<li><h3>Rate the game</h3><p>A regression model and a live power rating each predict the final margin, then get blended.</p></li>
+<li><h3>Compare the line</h3><p>The prediction is set against the sportsbook spread, using the real price on both sides.</p></li>
+<li><h3>Skip big gaps</h3><p>More than 3 points off the market means the market probably knows something. The game is dropped.</p></li>
+<li><h3>Check the news</h3><p>The models don't see injuries, so late news is checked separately. A missing star can veto a play.</p></li>
+</ol>
+<div class="try"><div><h3>Try the filter</h3><p>Shown: Bengals at Colts on Saturday, Dec 26. The model had Cincinnati by 3.9 and the market had 8.5.</p>
+<label for="mod">Model: favorite wins by</label><input id="mod" type="number" inputmode="decimal" step="0.1" value="3.9">
+<label for="mkt">Market: favorite laying</label><input id="mkt" type="number" inputmode="decimal" step="0.5" value="8.5"></div>
+<div><div class="scale" aria-hidden="true"><span>Too close</span><span>Possible play</span><span>Skip it</span><i id="pin" style="left:76.7%"></i><em style="left:20%">1.2 pts</em><em style="left:50%">3 pts</em></div>
+<div class="big" id="say" aria-live="polite">4.6 points apart: skip it</div><p id="why">That's more than 3 points off the market, so the game is dropped.</p>
+<p style="font-size:15px">NFL limits at standard -110 odds. A real play must also pass the news check and a limit on how far the two models disagree.</p></div></div>
+</div></section>
+
+<style>
+#backtest{background:#fff;color:#0b100d;color-scheme:light}
+#backtest .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:34px 56px}
+#backtest p{margin-top:14px;color:#2f3a34}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;margin-top:6px;height:58px}
+.bar div{height:100%;display:flex;align-items:center;font:700 30px "Barlow Condensed","Arial Narrow",Arial,sans-serif}
+.bar .n{justify-content:flex-end;border-right:3px solid #0b100d}.bar u{display:block;height:100%;text-decoration:none}
+.bar .n u{background:#b3261e;margin-left:12px}.bar .p u{background:#04754a;margin-right:12px}
+.lab{font-weight:600;margin-top:22px!important}.lab:first-child{margin-top:0!important}
+@media(max-width:700px){#backtest .in{grid-template-columns:1fr}}
+</style>
+<section class="band" id="backtest"><div class="in"><div><h2>The backtest doesn't prove an edge</h2>
+<p>The filter was chosen on 2022–24 NFL games, where it still lost money. It then came out slightly ahead on 2025–26, over 150 bets.</p>
+<p>That second result was 77–70–3, or 52.38%. At -110 odds, 52.38% is break-even.</p>
+<p>What the filter did do is lose less than betting every game the model liked. NBA and college have never been tested against the spread.</p></div>
+<div><p class="lab">2022–24 seasons, used to choose the filter</p><div class="bar"><div class="n">-3.00%<u style="width:62%"></u></div><div class="p"></div></div>
+<p class="lab">2025–26 seasons, used to test it</p><div class="bar"><div class="n"></div><div class="p"><u style="width:17.2%"></u>+0.83%</div></div>
+<p style="font-size:15px">Return per unit bet, NFL spreads at closing lines. Past results don't predict future ones.</p></div></div></section>
+
+<style>
+#questions{background:#000}
+#questions .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px 56px}
+details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding:16px 0;min-height:44px}details p{color:var(--soft);padding-bottom:18px}
+@media(max-width:700px){#questions .in{grid-template-columns:1fr}}
+</style>
+<section class="band" id="questions"><div class="in"><h2>Fair questions</h2><div>
+<details open><summary>Can I place a bet here?</summary><p>No. This site takes no bets and no payments. It only publishes a model's plays and their results.</p></details>
+<details><summary>Why are there days with no plays?</summary><p>Most games fail the filter. When nothing passes, the page says so. Forcing a pick would make the record meaningless.</p></details>
+<details><summary>Why keep two records?</summary><p>The filter was only ever tested on NFL games. NBA and college plays are experiments, so they never count toward the official record.</p></details>
+<details><summary>How are plays graded?</summary><p>Against the line posted before the game, never the closing line. A push counts as zero. A win pays by the posted price, so at -110 it's worth 0.91 units, and a loss costs 1.</p></details>
+<details><summary>What is closing line value?</summary><p>It's how many points better the posted line was than the final line before kickoff. Beating the closing line regularly is an earlier sign of skill than a short winning streak.</p></details>
+<details><summary>What happens if a result is wrong?</summary><p>It gets a visible correction. Plays are never deleted.</p></details>
+</div></div></section>
+
+<style>
+footer{background:var(--deep);padding:44px max(5vw,18px)}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px}footer p{color:#cfe0d7;margin-top:8px}
+footer .go a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
+@media(max-width:700px){footer .in{grid-template-columns:1fr}}
+</style>
+<footer><div class="in"><div><h3>21+ only. Bet what you can afford to lose.</h3><p>If gambling stops being fun, call or text 1-800-GAMBLER. It's free and confidential in the US.</p></div>
+<div><div class="go"><a href="https://x.com/MrLiveLocks">@MrLiveLocks on X</a><a href="https://www.facebook.com/profile.php?id=61598166776440">Facebook page</a></div><p>For information and entertainment. Not financial or betting advice.</p><p id="upd"></p></div></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=(s,o)=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c).toLocaleDateString('en-US',o)};
+const sg=(n,d=2)=>(n>0?'+':'')+n.toFixed(d);
+const line=n=>n===0?'PK':(n>0?'+':'')+n;
+const units=p=>p.result==='win'?(p.price<0?100/-p.price:p.price/100):p.result==='loss'?-1:0;
+const graded=p=>['win','loss','push'].includes(p.result);
+let plays=[],f='all';
+
+const totals=(type,r,u)=>{const g=plays.filter(p=>p.type===type&&graded(p)),n=k=>g.filter(p=>p.result===k).length,t=g.reduce((a,p)=>a+units(p),0);
+  $(r).textContent=`${n('win')}–${n('loss')}–${n('push')}`;$(u).textContent=`${g.length?sg(t):'0.00'} units, ${g.length} ${g.length===1?'play':'plays'} graded`};
+
+const log=()=>{const s=plays.filter(p=>f==='all'||p.type===f).sort((a,b)=>a.date<b.date?1:-1);
+  if(!s.length){$('log').innerHTML=`<div class="none"><h3>No ${f==='all'?'':f+' '}plays yet</h3><p>The first one will show here with its line, price, result and units.</p></div>`;return}
+  $('log').innerHTML='<table><thead><tr><th>Date</th><th>Play</th><th>Price</th><th>Record</th><th>Result</th><th>Units</th><th>Line value</th></tr></thead><tbody>'+s.map(p=>{
+    const c=typeof p.close==='number'?sg(p.line-p.close,1)+' pts':'–',r=graded(p)?p.result[0].toUpperCase()+p.result.slice(1):'Pending';
+    return `<tr><td data-l="Date">${esc(day(p.date,{month:'short',day:'numeric'}))}</td><td data-l="Play"><span><b>${esc(p.pick)} ${esc(line(p.line))}</b><br>${esc(p.league)}, ${esc(p.away)} at ${esc(p.home)}${p.note?'<br>'+esc(p.note):''}</span></td><td data-l="Price">${esc(sg(p.price,0))}</td><td data-l="Record">${p.type==='official'?'Official':'Test'}</td><td data-l="Result"><span><span class="${graded(p)?esc(p.result):''}">${r}</span>${p.score?' '+esc(p.score):''}</span></td><td data-l="Units">${graded(p)?sg(units(p)):'–'}</td><td data-l="Line value">${c}</td></tr>`}).join('')+'</tbody></table>'};
+
+const draw=()=>{const g=plays.filter(p=>p.type==='official'&&graded(p)).sort((a,b)=>a.date<b.date?-1:1),s=$('run');
+  if(g.length<2){s.setAttribute('hidden','');s.style.display='none';return}
+  s.removeAttribute('hidden');s.style.display='block';let t=0;const v=[0,...g.map(p=>t+=units(p))],W=s.clientWidth||600,H=210,hi=Math.max(1,...v),lo=Math.min(-1,...v),X=i=>8+i*(W-90)/(v.length-1),Y=n=>18+(hi-n)*(H-36)/(hi-lo),e=v[v.length-1];
+  s.innerHTML=`<line x1="8" x2="${W-8}" y1="${Y(0)}" y2="${Y(0)}" stroke="#aab5af"/><polyline fill="none" stroke="#04754a" stroke-width="4" stroke-linejoin="round" points="${v.map((n,i)=>X(i)+','+Y(n)).join(' ')}"/><circle cx="${X(v.length-1)}" cy="${Y(e)}" r="6" fill="#0b100d"/><text x="${X(v.length-1)+12}" y="${Y(e)+6}" font-size="18" font-weight="600" fill="#0b100d">${sg(e)}</text>`};
+
+const today=t=>{if(!t)return;$('day').textContent=day(t.date,{weekday:'long',month:'long',day:'numeric'});
+  const s=plays.filter(p=>p.date===t.date);
+  $('today').innerHTML=s.length?s.map(p=>`<div class="card"><small>${esc(p.league)}, ${p.type==='official'?'official play':'test play, not in the official record'}</small><div class="big">${esc(p.pick)} ${esc(line(p.line))}</div><p style="font-size:17px;font-weight:400">${esc(p.away)} at ${esc(p.home)}, ${esc(p.start)} CT. ${esc(p.reason)}</p><small>${esc(sg(p.price,0))} at ${esc(p.book)}</small></div>`).join(''):`<p>${esc(t.note)}</p>`};
+
+document.querySelector('.f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;document.querySelectorAll('.f button').forEach(x=>x.setAttribute('aria-pressed',x===b));log()});
+
+const test=()=>{const a=parseFloat($('mod').value),b=parseFloat($('mkt').value);
+  if(!isFinite(a)||!isFinite(b)){$('say').textContent='Enter both numbers';$('why').textContent='';return}
+  const g=Math.round(Math.abs(a-b)*10)/10;$('pin').style.left=(g<=1.2?g/1.2*20:g<=3?20+(g-1.2)/1.8*30:Math.min(99,50+(g-3)/3*50))+'%';
+  $('say').textContent=`${g.toFixed(1)} points apart: ${g>3?'skip it':g<1.2?'too close':'possible play'}`;
+  $('why').textContent=g>3?"That's more than 3 points off the market, so the game is dropped.":g<1.2?"The gap is too small to cover the sportsbook's cut.":'The gap is worth a look. It still has to pass the news check.'};
+$('mod').addEventListener('input',test);$('mkt').addEventListener('input',test);test();
+
+const render=()=>{totals('official','or','ou');totals('test','tr','tu');if(plays.some(graded))document.querySelector('#record h2').textContent='The record so far';log();draw()};
+const ro=new ResizeObserver(draw);ro.observe(document.querySelector('#record .in'));
+render();
+fetch('plays.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{plays=d.plays||[];render();today(d.today);if(d.updated)$('upd').textContent='Updated '+day(d.updated,{month:'long',day:'numeric',year:'numeric'})+'.'}).catch(()=>{$('today').innerHTML="<p>The plays couldn't load. Refresh the page, or check X for the latest.</p>";$('log').innerHTML='<div class="none"><h3>The record couldn\'t load</h3><p>Refresh the page to try again.</p></div>'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),I=['mod','mkt'];let s=null;addEventListener('input',e=>{if(I.includes(e.target.id)){s=I.map(i=>$(i).value);h?.snapshot(()=>({s}))}});h?.ready?.(d=>{if(d?.s)I.forEach((i,k)=>{$(i).value=d.s[k];$(i).dispatchEvent(new Event('input',{bubbles:true}))})})</script>
+</body>
+</html>
