@@ -4,7 +4,9 @@ Live at https://mrlivelocks.netlify.app. Netlify publishes the `public` folder w
 
 ## Updating plays
 
-Edit `public/plays.json` only. Records, units and line value are worked out by the page.
+Edit `plays.json` on the `data` branch only. The site reads it live, so nothing needs publishing. Don't push daily updates to `main`: each publish costs Netlify credits, and running out takes every site on the account offline. `public/plays.json` is only a fallback.
+
+ Records, units and line value are worked out by the page.
 
 - `updated`: date of this change, `YYYY-MM-DD`
 - `today`: `date` and a `note`, which shows when that date has no plays

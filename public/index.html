@@ -157,7 +157,7 @@ footer .go a{display:inline-flex;align-items:center;min-height:44px;margin-right
 @media(max-width:700px){footer .in{grid-template-columns:1fr}}
 </style>
 <footer><div class="in"><div><h3>21+ only. Bet what you can afford to lose.</h3><p>If gambling stops being fun, call or text 1-800-GAMBLER. It's free and confidential in the US.</p></div>
-<div><div class="go"><a href="https://x.com/MrLiveLocks">@MrLiveLocks on X</a><a href="https://www.facebook.com/profile.php?id=61598166776440">Facebook page</a></div><p>For information and entertainment. Not financial or betting advice.</p><p id="upd"></p></div></div></footer>
+<div><div class="go"><a href="https://x.com/MrLiveLocks">@MrLiveLocks on X</a><a href="https://www.facebook.com/profile.php?id=61598166776440">Facebook page</a></div><p>For information and entertainment. Not financial or betting advice.</p><p id="upd"></p><p><a href="https://github.com/builtmaintenance/mrlivelocks-site/commits/data/plays.json">See every change to the record</a></p></div></div></footer>
 
 <script>
 {
@@ -199,7 +199,8 @@ $('mod').addEventListener('input',test);$('mkt').addEventListener('input',test);
 const render=()=>{totals('official','or','ou');totals('test','tr','tu');if(plays.some(graded))document.querySelector('#record h2').textContent='The record so far';log();draw()};
 const ro=new ResizeObserver(draw);ro.observe(document.querySelector('#record .in'));
 render();
-fetch('plays.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{plays=d.plays||[];render();today(d.today);if(d.updated)$('upd').textContent='Updated '+day(d.updated,{month:'long',day:'numeric',year:'numeric'})+'.'}).catch(()=>{$('today').innerHTML="<p>The plays couldn't load. Refresh the page, or check X for the latest.</p>";$('log').innerHTML='<div class="none"><h3>The record couldn\'t load</h3><p>Refresh the page to try again.</p></div>'});
+const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});let old='';
+get('https://raw.githubusercontent.com/builtmaintenance/mrlivelocks-site/data/plays.json').catch(()=>{old=' The live record is unreachable, so this copy may be out of date.';return get('plays.json')}).then(d=>{plays=d.plays||[];render();today(d.today);if(d.updated)$('upd').textContent='Updated '+day(d.updated,{month:'long',day:'numeric',year:'numeric'})+'.'+old}).catch(()=>{$('today').innerHTML="<p>The plays couldn't load. Refresh the page, or check X for the latest.</p>";$('log').innerHTML='<div class="none"><h3>The record couldn\'t load</h3><p>Refresh the page to try again.</p></div>'});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),I=['mod','mkt'];let s=null;addEventListener('input',e=>{if(I.includes(e.target.id)){s=I.map(i=>$(i).value);h?.snapshot(()=>({s}))}});h?.ready?.(d=>{if(d?.s)I.forEach((i,k)=>{$(i).value=d.s[k];$(i).dispatchEvent(new Event('input',{bubbles:true}))})})</script>
